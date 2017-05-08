@@ -18,7 +18,7 @@
 <img src="https://github.com/smuwjs/android-mvp-architecture/raw/master/image/architecture.png" >
 
 ## 包结构
-<img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png" width="50%" height="50%">
+<img src="https://github.com/smuwjs/android-mvp-architecture/raw/master/image/package.png" width="50%" height="50%">
 
 ## 开发须知
 * 开发者需要具有一定的`Android`开发能力
