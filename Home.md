@@ -4,10 +4,6 @@
 
 ## 特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
-* [版本更新](#1.6)
-* [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
-* [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
-* [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,Demo的包结构直接可以拿来用
 * 全部使用`Dagger2`管理(将所有模块使用`Dagger`连接起来,绝不是简单的使用)
 * 大量使用`Rxjava`
@@ -19,7 +15,7 @@
 * 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
 ## 框架结构
-<img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/Architecture.png" >
+<img src="https://github.com/smuwjs/android-mvp-architecture/raw/master/image/architecture.png" >
 
 ## 包结构
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png" width="50%" height="50%">
@@ -251,14 +247,14 @@ android {
 * 如通过**Gradle**依赖本框架请忽略  
 
 > 如果你获得本框架的方式是通过**clone**或者下载:  
- 
+
 1. 直接可以通过命令行`git pull origin master`拉取最新的版本并自动合并
 2. 如果你修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
 
 > 如果你获得本框架的方式是通过**fork**到自己仓库后,**clone**或下载:  
 
 1. `git remote add arms https://github.com/JessYanCoding/MVPArms.git
-` 添加远程仓库,**arms**是远程仓库的代号,可自定义,以后都通过这个代号对远程仓库作操作
+   ` 添加远程仓库,**arms**是远程仓库的代号,可自定义,以后都通过这个代号对远程仓库作操作
 2. `git fetch arms`拉取远程仓库最新的版本
 3. `git merge arms/master --allow-unrelated-histories`合并远程仓库到当前分支
 4. 后面如果本框架有更新就只用重复2,3步,`--allow-unrelated-histories`只用在第一次合并时添加
@@ -361,7 +357,7 @@ public interface AppComponent {
 ### 2.3 RepositoryManager
 > **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给**Model**层做数据处理,在`v1.5`版本前是使用**ServiceManager**和**CacheManager**来管理,在`v1.5`版本之后使用**RepositoryManager**替代
 
- * 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
+* 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
 
 ```
 public interface CommonService {
@@ -679,16 +675,17 @@ public class GlobalConfiguration implements ConfigModule {
 
 * 在**Rxjava**中使用
 
-```			
-Observable
-.just(1)
-.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
-.subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
+  ```		
+  Observable
+  .just(1)
+  .retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
+  .subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
      @Override
      public void onNext(Integer Integer) {
- 
+   
      }
-});
+  });
+  ```
 ```
 
 
@@ -702,11 +699,11 @@ Observable
 ```
 public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<PicassoImageConfig> {
 	 @Override
-    public void loadImage(Context ctx, PicassoImageConfig config) {
-                        Picasso.with(ctx)
-    			.load(config.getUrl())
-    			.into(config.getImageView());
-    ｝
+	public void loadImage(Context ctx, PicassoImageConfig config) {
+	                    Picasso.with(ctx)
+				.load(config.getUrl())
+				.into(config.getImageView());
+	｝
 }
 ```
 
@@ -721,7 +718,7 @@ public class PicassoImageConfig extends ImageConfig{
         this.placeholder = builder.placeholder;
         this.errorPic = builder.errorPic;
     }
-
+    
     public static Buidler builder() {
         return new Buidler();
     }
@@ -732,30 +729,30 @@ public class PicassoImageConfig extends ImageConfig{
         private ImageView imageView;
         private int placeholder;
         protected int errorPic;
-
+    
         private Buidler() {
         }
-
+    
         public Buidler url(String url) {
             this.url = url;
             return this;
         }
-
+    
         public Buidler placeholder(int placeholder) {
             this.placeholder = placeholder;
             return this;
         }
-
+    
         public Buidler errorPic(int errorPic){
             this.errorPic = errorPic;
             return this;
         }
-
+    
         public Buidler imagerView(ImageView imageView) {
             this.imageView = imageView;
             return this;
         }
-
+    
         public PicassoImageConfig build() {
             if (url == null) throw new IllegalStateException("url is required");
             if (imageView == null) throw new IllegalStateException("imageview is required");
@@ -789,10 +786,10 @@ mApplication
 	.getAppComponent()
 	.imageLoader()
 	.loadImage(mApplication, GlideImageConfig
-                .builder()
-                .url(data.getAvatarUrl())
-                .imagerView(mAvater)
-                .build());
+	            .builder()
+	            .url(data.getAvatarUrl())
+	            .imagerView(mAvater)
+	            .build());
 
 ```
 
@@ -848,7 +845,7 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
-
+    
         release {
             buildConfigField "boolean", "LOG_DEBUG", "false"
             buildConfigField "boolean", "USE_CANARY", "false"
@@ -856,7 +853,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
-    
+
 ```
 
 *  在代码中使用(比如在application中做一些初始化设置)
@@ -866,12 +863,12 @@ public class WEApplication extends BaseApplication {
 
 @Override
     public void onCreate() {
-		if (BuildConfig.LOG_DEBUG) {//Timber日志打印
-		            Timber.plant(new Timber.DebugTree());
-		        }
-		if (BuildConfig.USE_CANARY) {//leakCanary内存泄露检查
-		            LeakCanary.install(this);
-		        }
+    	if (BuildConfig.LOG_DEBUG) {//Timber日志打印
+    	            Timber.plant(new Timber.DebugTree());
+    	        }
+    	if (BuildConfig.USE_CANARY) {//leakCanary内存泄露检查
+    	            LeakCanary.install(this);
+    	        }
      } 
 }
 
@@ -919,7 +916,7 @@ public class GlobalConfiguration implements ConfigModule {
         // AppDelegate.Lifecycle 的所有方法都会在基类Application对应的生命周期中被调用,所以在对应的方法中可以扩展一些自己需要的逻辑
         lifecycles.add(new AppDelegate.Lifecycle() {
             private RefWatcher mRefWatcher;//leakCanary观察器
-
+    
             @Override
             public void onCreate(Application application) {
                 if (BuildConfig.LOG_DEBUG) {//Timber日志打印
@@ -928,7 +925,7 @@ public class GlobalConfiguration implements ConfigModule {
                 //leakCanary内存泄露检查
                 this.mRefWatcher = BuildConfig.USE_CANARY ? LeakCanary.install(application) : RefWatcher.DISABLED;
             }
-
+    
             @Override
             public void onTerminate(Application application) {
                 this.mRefWatcher = null;
@@ -937,5 +934,7 @@ public class GlobalConfiguration implements ConfigModule {
     }
 
 }
+
+```
 
 ```
