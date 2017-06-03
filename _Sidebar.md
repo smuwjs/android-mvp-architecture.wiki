@@ -38,3 +38,4 @@
    - 3.10 [Gradle配置启动DeBug模式](#3.10)
    - 3.11 [AppManager(管理所有的Activity)](#3.11)
    - 3.12 [AppDelegate(代理Application生命周期)](#3.12)
+   - 3.13 [ActivityDelegate 和 FragmentDelegate](#3.13)

@@ -675,17 +675,16 @@ public class GlobalConfiguration implements ConfigModule {
 
 * 在**Rxjava**中使用
 
-  ```		
-  Observable
-  .just(1)
-  .retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
-  .subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
+```			
+Observable
+.just(1)
+.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
+.subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
      @Override
      public void onNext(Integer Integer) {
-   
+ 
      }
-  });
-  ```
+});
 ```
 
 
@@ -937,4 +936,6 @@ public class GlobalConfiguration implements ConfigModule {
 
 ```
 
-```
+<a name="3.13"></a>
+### 3.13 ActivityDelegate 和 FragmentDelegate
+> 这里实现的思想太牛逼,所以请这边写的[文章](http://www.jianshu.com/p/75a5c24174b2)
