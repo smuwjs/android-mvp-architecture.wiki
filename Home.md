@@ -763,21 +763,24 @@ public class PicassoImageConfig extends ImageConfig{
 
 * 在**App**刚刚启动初始化时通过[**GlobalConfigModule**](#3.1)传入上面扩展的**PicassoImageLoaderStrategy**,也可以在**App**运行期间通过**AppComponent**拿到**ImageLoader**对象后, **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现(默认使用`Glide`)
 
-```
+
 方法一: 通过GlobalConfigModule传入
+```
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
         builder.imageLoaderStrategy(new PicassoImageLoaderStrategy);
     }
 }
-
+```
 方法二: 拿到AppComponent中的ImagerLoader,通过方法传入
+
+```
 mApplication
 	.getAppComponent()
 	.imageLoader()
 	.setLoadImgStrategy(new PicassoImageLoaderStrategy());
-
+```
 
 使用方法
 ```
@@ -938,6 +941,3 @@ public class GlobalConfiguration implements ConfigModule {
 <a name="3.13"></a>
 ### 3.13 ActivityDelegate 和 FragmentDelegate
 > 这里实现的思想太牛逼,所以请这边写的[文章](http://www.jianshu.com/p/75a5c24174b2)
-```
-
-```
