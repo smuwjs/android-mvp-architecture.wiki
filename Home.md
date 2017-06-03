@@ -675,7 +675,7 @@ public class GlobalConfiguration implements ConfigModule {
 
 * 在**Rxjava**中使用
 
-  ```		
+```		
   Observable
   .just(1)
   .retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
@@ -685,7 +685,6 @@ public class GlobalConfiguration implements ConfigModule {
    
      }
   });
-  ```
 ```
 
 
