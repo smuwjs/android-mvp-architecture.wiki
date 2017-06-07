@@ -15,10 +15,10 @@
 * 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
 ## 框架结构
-<img src="https://github.com/smuwjs/android-mvp-architecture/raw/master/image/architecture.png" >
+![架构图](https://github.com/smuwjs/android-mvp-architecture/raw/master/doc/uml/architecture.png "架构图")
 
 ## 包结构
-<img src="https://github.com/smuwjs/android-mvp-architecture/raw/master/image/package.png" width="50%" height="50%">
+![包结构图](https://github.com/smuwjs/android-mvp-architecture/raw/master/doc/image/package.png "包结构图")
 
 ## 开发须知
 * 开发者需要具有一定的`Android`开发能力
